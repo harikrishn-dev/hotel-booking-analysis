@@ -1,169 +1,137 @@
-# Hotel Booking Analytics
+# Hotel Booking, Revenue & Cancellation Analytics
 
-A data analysis project that explores hotel bookings, cancellations, customer behaviour, pricing, and booking trends.
+![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-Data%20Analysis-150458?logo=pandas&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-SQL%20Analytics-4169E1?logo=postgresql&logoColor=white)
+![Excel](https://img.shields.io/badge/Microsoft%20Excel-Reporting-217346?logo=microsoftexcel&logoColor=white)
+![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-F2C811?logo=powerbi&logoColor=black)
 
-## About
+An end-to-end data analytics project analyzing **87,389 cleaned hotel bookings** across City and Resort properties to uncover cancellation drivers, Average Daily Rate (ADR) pricing trends, booking seasonality, customer segment behavior, and country-wise demand.
 
-This project uses hotel booking data to find useful patterns related to:
+---
 
-- Bookings
-- Cancellations
-- Hotel types
-- Customer types
-- Average Daily Rate (ADR)
-- Booking lead time
-- Country-wise bookings
+## Business Problem
 
-The analysis is carried out using Python, SQL, Excel, and Power BI.
+Hotel cancellations directly erode revenue and complicate capacity planning. This project builds a complete analytics workflow—from raw data cleaning and web scraping to SQL business queries, Excel pivot reporting, and an interactive Power BI dashboard—to answer:
 
-## Project Workflow
+- Which hotel type experiences the highest cancellation percentage?
+- Which months drive peak booking volume and seasonality?
+- How does Average Daily Rate (ADR) vary across customer segments?
+- How does booking lead time relate to cancellation risk?
+- Which countries contribute the highest volume of completed bookings?
 
-1. Data preparation using Python and Pandas
-2. Tourism data collection using BeautifulSoup
-3. Business analysis using PostgreSQL
-4. Report preparation using Excel
-5. Dashboard creation using Power BI
+---
 
-## Python & Pandas
+## Pipeline Architecture
 
-Python and Pandas are used to prepare the hotel booking dataset.
+```mermaid
+flowchart LR
+    A["Raw Hotel Booking Data"] --> B["Python & Pandas\n(analysis.ipynb)\nCleaning & Feature Engineering"]
+    B --> C["cleaned_dataset.csv\n(87,389 records)"]
+    W["External Tourism Web Source"] --> S["Web Scraping\n(tourism_scraping.ipynb)\nRequests & BeautifulSoup"]
+    S --> SC["scraped_data.csv"]
+    C --> D["PostgreSQL\n(sql_queries.sql)\nBusiness KPI Queries"]
+    C --> E["Microsoft Excel\n(analysis.xlsx)\nPivot Tables & Summaries"]
+    C --> F["Power BI\n(dashboard.pbix)\nInteractive Executive Dashboard"]
+```
 
-The work includes:
+---
 
-- Loading and inspecting the dataset
-- Checking missing values
-- Removing duplicate records
-- Cleaning inconsistent data
-- Creating additional columns
-- Performing basic analysis
+## Workflow Stages
 
-### Additional Columns
+### 1. Data Cleaning & Feature Engineering (`analysis.ipynb`)
+- Inspected schema, data types, missing values, and inconsistent records.
+- Removed duplicate bookings to produce **87,389 clean records** (`cleaned_dataset.csv`).
+- Engineered derived analytical fields:
+  - `Total_Guests`
+  - `Stay_Nights`
+  - `Booking_Status`
 
-- `Total_Guests`
-- `Stay_Nights`
-- `Booking_Status`
+### 2. Tourism Web Scraping (`tourism_scraping.ipynb`)
+- Collected supplemental tourism data from an external web source using `requests`, `BeautifulSoup`, and `pandas`.
+- Exported structured output to `scraped_data.csv`.
 
-Output file:
+### 3. SQL Business Analysis (`sql_queries.sql`)
+- Executed structured PostgreSQL queries answering core hospitality KPIs:
+  1. Hotel type with the highest cancellation percentage
+  2. Monthly booking volume trends
+  3. Average ADR by customer type
+  4. Lead time vs. cancellation relationship
+  5. Top 5 countries by completed bookings
 
-`cleaned_dataset.csv`
+### 4. Excel Reporting (`analysis.xlsx`)
+- Built pivot tables, hotel-wise and booking-status summaries, ADR and cancellation analyses, conditional formatting, and monthly booking trend views.
 
-## Web Scraping
+### 5. Power BI Interactive Dashboard (`dashboard.pbix`)
+- Consolidated executive KPIs (total bookings, successful bookings, cancellation rate, average ADR, stay duration) alongside interactive visual breakdowns by month, hotel type, customer segment, country, and lead time.
 
-Tourism-related information is collected from an external website using Python.
-
-Libraries used:
-
-- Requests
-- BeautifulSoup
-- Pandas
-
-The collected information is saved in:
-
-`scraped_data.csv`
-
-Scraping notebook:
-
-`tourism_scraping.ipynb`
-
-## SQL Analysis
-
-PostgreSQL is used to answer the main business questions.
-
-The analysis includes:
-
-- Hotel with the highest cancellation percentage
-- Monthly booking patterns
-- Average ADR by customer type
-- Lead time and cancellation analysis
-- Top 5 countries based on completed bookings
-
-SQL file:
-
-`sql_queries.sql`
-
-## Excel Analysis
-
-Excel is used to create additional summaries and visual analysis.
-
-The workbook contains:
-
-- Pivot tables
-- Booking summaries
-- Cancellation analysis
-- ADR analysis
-- Conditional formatting
-- Monthly booking trend
-
-Excel file:
-
-`analysis.xlsx`
-
-## Power BI Dashboard
-
-The Power BI dashboard presents the main findings in an interactive format.
-
-It includes:
-
-- Booking KPIs
-- Cancellation analysis
-- Monthly booking trends
-- Hotel comparison
-- Customer type analysis
-- Country-wise booking analysis
-- ADR analysis
-
-Dashboard file:
-
-`dashboard.pbix`
+---
 
 ## Key Findings
 
-The cleaned dataset contains 87,389 hotel bookings.
+- **Dataset Scale**: 87,389 cleaned hotel booking records analyzed.
+- **Property Mix**: City Hotel accounts for the larger share of total bookings compared to Resort Hotel.
+- **Cancellation Behavior**: Cancellation rates differ meaningfully between City and Resort hotels.
+- **Seasonality**: August exhibits peak booking volume.
+- **Pricing by Segment**: Transient customers generate the highest Average Daily Rate (ADR).
+- **Risk Indicator**: Booking lead time serves as a useful signal when evaluating cancellation risk.
 
-Some of the main observations are:
+---
 
-- City Hotel has the larger share of bookings
-- Cancellation levels vary between hotel types
-- August has a high booking volume
-- Transient customers have the highest average ADR
-- Lead time can be useful when studying cancellation behaviour
+## Tech Stack
 
-## Technologies Used
+| Category | Tools & Libraries |
+|---|---|
+| **Programming & Data Prep** | Python, Pandas, Jupyter Notebook |
+| **Web Scraping** | Requests, BeautifulSoup |
+| **Database & Querying** | PostgreSQL, pgAdmin |
+| **Reporting & BI** | Microsoft Excel, Power BI |
 
-- Python
-- Pandas
-- Requests
-- BeautifulSoup
-- PostgreSQL
-- pgAdmin
-- Microsoft Excel
-- Power BI
-- GitHub
+---
 
-## Team
+## Installation & Usage
 
-### Stormbreaker
+```bash
+# 1. Clone the repository
+git clone https://github.com/harikrishn-dev/hotel-booking-analysis.git
+cd hotel-booking-analysis
 
-**Team Lead:** S Hari krishnaa
+# 2. Create and activate a virtual environment
+python3 -m venv .venv
+source .venv/bin/activate   # On Windows: .venv\Scripts\activate
 
-**Team Members:**
+# 3. Install Python dependencies
+pip install -r requirements.txt
 
-- gotham kumar
-- hemanth
+# 4. Launch Jupyter Notebook
+jupyter notebook
+```
 
-## Files
+- Open `analysis.ipynb` to review the data cleaning and exploratory analysis workflow.
+- Open `tourism_scraping.ipynb` to inspect the web scraping script.
+- Load `cleaned_dataset.csv` into PostgreSQL and run `sql_queries.sql` to reproduce the SQL KPIs.
+- Open `analysis.xlsx` in Microsoft Excel or `dashboard.pbix` in Power BI Desktop to explore the interactive reports.
+
+---
+
+## Repository Structure
 
 | File | Description |
 |---|---|
-| `analysis.ipynb` | Main Python analysis |
-| `tourism_scraping.ipynb` | Web scraping |
-| `cleaned_dataset.csv` | Cleaned booking dataset |
-| `scraped_data.csv` | Scraped tourism data |
-| `sql_queries.sql` | SQL analysis queries |
-| `analysis.xlsx` | Excel analysis |
-| `dashboard.pbix` | Power BI dashboard |
-| `project_summary.pdf` | Project summary |
+| `analysis.ipynb` | Data cleaning, feature engineering, and exploratory analysis in Python/Pandas |
+| `tourism_scraping.ipynb` | Web scraping notebook using Requests and BeautifulSoup |
+| `cleaned_dataset.csv` | Cleaned dataset containing 87,389 hotel booking records |
+| `scraped_data.csv` | Supplemental tourism data collected via web scraping |
+| `sql_queries.sql` | PostgreSQL queries answering key business questions |
+| `analysis.xlsx` | Excel workbook with pivot tables, summaries, and conditional formatting |
+| `dashboard.pbix` | Interactive Power BI dashboard file |
+| `Project_Summary_Stormbreaker.pdf` | Executive project summary document |
+| `requirements.txt` | Python dependencies for running the notebooks |
 
-## Conclusion
+---
 
-This project combines data cleaning, analysis, database queries, spreadsheet reporting, and visualization to understand hotel booking behaviour and cancellation patterns.
+## Team — Stormbreaker
+
+- **S. Harikrishnaa** (Team Lead)
+- **Gotham Kumar**
+- **Hemanth**
